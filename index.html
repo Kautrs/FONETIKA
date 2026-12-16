@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudio Nasion Fonetika V2</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #fffdf9;
+      --ink: #1f2421;
+      --muted: #5c6660;
+      --accent: #2b5945;
+      --accent-hover: #1e4031;
+      --blue: #1d4ed8;
+      --amber: #b45309;
+      --purple: #6d28d9;
+      --border: #d6cfc2;
+      --highlight: #fef08a;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 1040px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 1.4rem; color: var(--accent); }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: #ebe6dc;
+      color: var(--ink);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.88rem; }
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      background: #fff;
+    }
+    textarea { height: 270px; resize: vertical; }
+    .karaoke-box {
+      height: 270px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f9f8f5;
+      overflow-y: auto;
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+    .k-line { padding: 2px 6px; border-radius: 4px; transition: background 0.2s; }
+    .k-line.active { background: var(--highlight); font-weight: 600; }
+    .k-break { height: 10px; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button.action {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button.action:hover { background: var(--accent-hover); }
+    button.blue { background: var(--blue); }
+    button.amber { background: var(--amber); }
+    button.purple { background: var(--purple); }
+    button.sec { background: #e5e0d5; color: var(--ink); }
+    .rsvp-screen {
+      display: none;
+      margin-top: 14px;
+      padding: 28px 16px;
+      background: #1f2421;
+      color: #fffdf9;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 600;
+      min-height: 96px;
+      align-items: center;
+      justify-content: center;
+    }
+    .audit {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #e6f0ec;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .dict-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .dict-row input { flex: 1; min-width: 180px; }
+
+
+    .dict-list {
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: #ebe6dc;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip span.del { color: #b91c1c; cursor: pointer; font-weight: bold; }
+    .game-box { background: #f9f8f5; border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .reto-txt { font-size: 1.15rem; font-weight: 600; margin: 8px 0 14px 0; color: var(--accent); }
+    .alerta-tecla { color: #b91c1c; font-size: 0.85rem; font-weight: 600; min-height: 20px; margin-top: 6px; }
+    .test-item {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .test-ok { color: var(--accent); font-weight: 700; }
+    .test-err { color: #b91c1c; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Estudio Nasion Fonetika V2</h1>
+      <span id="estado" style="font-size:0.86rem; color:var(--accent); font-weight:600;"></span>
+    </header>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="cambiarTab('conv', this)">1. Konbersor i Audio Espejo</button>
+      <button class="tab-btn" onclick="cambiarTab('dict', this)">2. Diksionario Editable</button>
+      <button class="tab-btn" onclick="cambiarTab('game', this)">3. Modo Entrenador</button>
+      <button class="tab-btn" onclick="cambiarTab('inv', this)">4. Traduktor Inberso</button>
+      <button class="tab-btn" onclick="cambiarTab('test', this)">5. Test de Estres</button>
+    </div>
+
+    <div id="tab-conv" class="panel active">
+      <div class="grid">
+        <div>
+          <label for="entrada">Teksto original (espannol tradisional)</label>
+          <textarea id="entrada" placeholder="Pega o eskribe tu teksto aki..."></textarea>
+        </div>
+        <div>
+          <label>Resultado fonetiko (bista karaoke)</label>
+          <div id="karaokeBox" class="karaoke-box"></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="btn-group">
+          <button class="action" onclick="copiarTexto()">Kopiar rresultado</button>
+          <button class="action blue" id="btnAudio" onclick="alternarKaraoke()">Eskucar Audio Espejo</button>
+          <button class="action amber" id="btnRsvp" onclick="alternarRsvp()">Lektura Flash</button>
+          <button class="action sec" onclick="descargarSrt()">Bajar SRT</button>
+          <button class="action sec" onclick="limpiar()">Limpiar</button>
+        </div>
+        <div class="btn-group" style="font-size:0.85rem;">
+          <label for="velocidad" style="margin:0;">Belosidad:</label>
+          <input type="range" id="velocidad" min="0.6" max="1.6" step="0.1" value="1.0" style="width:75px;">
+          <span id="velVal">1.0x</span>
+        </div>
+      </div>
+      <div id="rsvpScreen" class="rsvp-screen"></div>
+      <div id="auditoria" class="audit">Auditoria lista.</div>
+    </div>
+
+    <div id="tab-dict" class="panel">
+      <label>Agregar nueba palabra o sigla al glosario (memoria permanente)</label>
+      <div class="dict-row">
+        <input type="text" id="dicOrig" placeholder="Palabra original (ej. Xochimilco)">
+        <input type="text" id="dicFon" placeholder="Forma fonetika (ej. socimilko)">
+        <button class="action" onclick="agregarPalabraDicc()">Guardar palabra</button>
+      </div>
+      <div id="listaDicc" class="dict-list"></div>
+    </div>
+
+    <div id="tab-game" class="panel">
+      <div class="game-box">
+        <label>Eskribe la frase en Nasion Fonetika (teklas proibidas blokeadas):</label>
+        <div id="retoOriginal" class="reto-txt"></div>
+        <input type="text" id="juegoInput" placeholder="Eskribe aki sin usar h, v, q, w, x, z ni enne...">
+        <div id="alertaTecla" class="alerta-tecla"></div>
+        <div class="toolbar">
+          <button class="action" onclick="verificarJuego()">Komprobar rrespuesta</button>
+          <button class="action sec" onclick="nuevoReto()">Siguiente frase</button>
+          <span id="puntosJuego" style="font-weight:600; font-size:0.9rem;">Asiertos: 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-inv" class="panel">
+      <div class="grid">
+        <div>
+          <label for="invEntrada">Teksto en Nasion Fonetika</label>
+          <textarea id="invEntrada" placeholder="Pega teksto fonetiko..."></textarea>
+        </div>
+        <div>
+          <label for="invSalida">Aproksimasion a espannol tradisional</label>
+          <textarea id="invSalida" readonly></textarea>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="action" onclick="copiarInverso()">Kopiar teksto rrekonstruido</button>
+      </div>
+    </div>
+
+    <div id="tab-test" class="panel">
+      <div class="toolbar" style="margin-top:0; margin-bottom:12px;">
+        <label style="margin:0;">Bateria de pruebas de palabras trampa i kasos difisiles</label>
+        <button class="action purple" onclick="ejecutarTests()">Ejekutar todas las pruebas</button>
+      </div>
+      <div id="listaTests" style="border:1px solid var(--border); border-radius:8px; background:#fff; max-height:310px; overflow-y:auto;"></div>
+    </div>
+  </div>
+  <script>
+    let paresEspejo = []; // Guarda { fonetico, original } por cada renglon
+
+
+    const diccTildes = {
+      'papá': 'padre', 'papás': 'padres', 'público': 'audiensia', 'públicos': 'audiensias',
+      'sábana': 'pradera', 'sábanas': 'praderas', 'habló': 'ayer ablo', 'cantó': 'ayer kanto',
+      'publicó': 'ayer publiko', 'tomó': 'ayer tomo', 'está': 'eya esta', 'están': 'eyos estan'
+    };
+
+    const diccBase = {
+      'wifi': 'uaifai', 'wi-fi': 'uaifai', 'google': 'gugel', 'youtube': 'yutub',
+      'facebook': 'feisbuk', 'whatsapp': 'uatsap', 'zoom': 'sum', 'bluetooth': 'blutut',
+      'software': 'softuer', 'hardware': 'jarduer', 'email': 'imeil', 'einstein': 'ainstain',
+      'new york': 'nyu york', 'shakespeare': 'ceikspir', 'hanja': 'janja', 'web': 'ueb',
+      'whisky': 'uiski', 'sándwich': 'sanduic', 'sandwich': 'sanduic', 'wagner': 'bagner',
+      'wolframio': 'bolframio', 'wáter': 'bater', 'water': 'bater',
+      'méxico': 'mejiko', 'mexico': 'mejiko', 'oaxaca': 'oajaka', 'texas': 'tejas',
+      'xochimilco': 'socimilko', 'xola': 'sola', 'mixiote': 'misiote',
+      'chihuahua': 'ciuaua', 'huatulco': 'uatulko', 'tlacuache': 'tlakuace', 'chipotle': 'cipotle',
+      'psicología': 'sikolojia', 'psicologia': 'sikolojia', 'psiquiatra': 'sikiatra',
+      'pseudónimo': 'seudonimo', 'pseudonimo': 'seudonimo', 'gnomo': 'nomo', 'mnemotecnia': 'nemoteknia',
+      'xilófono': 'silofono', 'xilofono': 'silofono',
+      'html': 'ace te eme ele', 'adn': 'a de ene', 'ia': 'i a', 'fbi': 'efe be i', 'usb': 'u ese be',
+      'dr.': 'doktor', 'dra.': 'doktora', 'sr.': 'sennor', 'sra.': 'sennora',
+      'etc.': 'etsetera', 'vs.': 'bersus', '1er': 'primer', '1ra': 'primera'
+    };
+
+    let diccUsuario = JSON.parse(localStorage.getItem('nf_diccionario_v2') || '{}');
+    function obtenerDiccionarioTotal() { return { ...diccBase, ...diccUsuario }; }
+
+    function mostrarAviso(msg) {
+      const est = document.getElementById('estado');
+      est.textContent = msg;
+      setTimeout(() => { est.textContent = ''; }, 2500);
+    }
+
+    function cambiarTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+      if (id === 'dict') renderizarDicc();
+      if (id === 'game' && !document.getElementById('retoOriginal').textContent) nuevoReto();
+      if (id === 'test') ejecutarTests();
+    }
+
+    function renderizarDicc() {
+      const cont = document.getElementById('listaDicc');
+      const total = obtenerDiccionarioTotal();
+      cont.innerHTML = Object.entries(total).map(([k, v]) => {
+        const esUsuario = Object.prototype.hasOwnProperty.call(diccUsuario, k);
+        const delBtn = esUsuario ? `<span class="del" onclick="borrarPalabraDicc('${k}')">×</span>` : '';
+        return `<div class="chip"><strong>${k}</strong> → ${v} ${delBtn}</div>`;
+      }).join('');
+    }
+
+    function agregarPalabraDicc() {
+      const orig = document.getElementById('dicOrig').value.trim().toLowerCase();
+      const fon = document.getElementById('dicFon').value.trim().toLowerCase();
+      if (!orig || !fon) return;
+      diccUsuario[orig] = fon;
+      localStorage.setItem('nf_diccionario_v2', JSON.stringify(diccUsuario));
+      document.getElementById('dicOrig').value = '';
+      document.getElementById('dicFon').value = '';
+      renderizarDicc();
+      actualizarConversion();
+      mostrarAviso('Palabra guardada');
+    }
+
+    function borrarPalabraDicc(clave) {
+      delete diccUsuario[clave];
+      localStorage.setItem('nf_diccionario_v2', JSON.stringify(diccUsuario));
+      renderizarDicc();
+      actualizarConversion();
+    }
+
+    function numeroAFonetico(n) {
+      n = parseInt(n, 10);
+      if (isNaN(n)) return '';
+      if (n === 0) return 'sero';
+      if (n === 100) return 'sien';
+      const u = ['', 'uno', 'dos', 'tres', 'kuatro', 'sinko', 'seis', 'siete', 'oco', 'nuebe'];
+      const esp = ['dies', 'onse', 'dose', 'trese', 'katorse', 'kinse', 'diesiseis', 'diesisiete', 'diesioco', 'diesinuebe'];
+      const dec = ['', '', 'beinte', 'treinta', 'kuarenta', 'sinkuenta', 'sesenta', 'setenta', 'ocenta', 'nobenta'];
+      const cen = ['', 'siento', 'dossientos', 'tressientos', 'kuatrosientos', 'kinientos', 'seissientos', 'setesientos', 'ocosientos', 'nobesientos'];
+      function menorMil(num) {
+        if (num === 0) return '';
+        if (num === 100) return 'sien';
+        let r = '';
+        const c = Math.floor(num / 100), rest = num % 100;
+        if (c > 0) r += cen[c] + ' ';
+        if (rest >= 10 && rest <= 19) r += esp[rest - 10];
+        else if (rest >= 21 && rest <= 29) r += 'beinti' + u[rest - 20];
+        else {
+          const d = Math.floor(rest / 10), un = rest % 10;
+          if (d > 0) r += dec[d];
+          if (d > 2 && un > 0) r += ' i ';
+          if (un > 0) r += u[un];
+        }
+        return r.trim();
+      }
+      if (n < 1000) return menorMil(n);
+      if (n < 1000000) {
+        const m = Math.floor(n / 1000), rest = n % 1000;
+        let tm = m === 1 ? 'mil' : menorMil(m).replace(/\buno$/, 'un') + ' mil';
+        return (tm + ' ' + menorMil(rest)).trim();
+      }
+      return n.toString();
+    }
+
+    // MOTOR BLINDADO CON COMODINES TEMPORALES (Cero efecto domino)
+    function fonetizarOracion(texto) {
+      let t = texto.toLowerCase();
+
+      // 1. Contexto de tildes (Regla 10)
+      for (const [k, v] of Object.entries(diccTildes)) {
+        t = t.replace(new RegExp('(^|\\s)' + k + '(?=[\\s.,;:?!]|$)', 'g'), '$1' + v);
+      }
+
+      // 2. Diccionario maestro y abreviaturas
+      const diccTotal = obtenerDiccionarioTotal();
+      const clavesOrdenadas = Object.keys(diccTotal).sort((a, b) => b.length - a.length);
+      for (const k of clavesOrdenadas) {
+        const esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = k.endsWith('.') ? new RegExp('(^|\\s)' + esc, 'g') : new RegExp('\\b' + esc + '\\b', 'g');
+        t = t.replace(regex, (m, p1) => (k.endsWith('.') ? p1 : '') + diccTotal[k]);
+      }
+
+      // 3. Moneda, porcentajes, decimales y enteros
+      t = t.replace(/\$\s*(\d+)/g, (_, num) => numeroAFonetico(num) + ' pesos');
+      t = t.replace(/(\d+)\s*%/g, (_, num) => numeroAFonetico(num) + ' por siento');
+      t = t.replace(/\b(\d+)\.(\d+)\b/g, (m, a, b) => b.length === 3 ? numeroAFonetico(a + b) : `${numeroAFonetico(a)} punto ${numeroAFonetico(b)}`);
+      t = t.replace(/\b\d+\b/g, (num) => numeroAFonetico(num));
+
+      // 4. Patrones de anglicismos desconocidos
+      t = t.replace(/tion\b/g, 'sion').replace(/sh/g, 'ch').replace(/ph/g, 'f')
+           .replace(/oo/g, 'u').replace(/ee/g, 'i').replace(/th/g, 't').replace(/ck/g, 'k');
+
+      // 5. Eliminar tildes y diéresis preservando ñ
+      t = t.replace(/ñ/g, '§NN§');
+      t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      t = t.replace(/nn/g, 'n'); // Doble ene etimologica a una sola ene
+
+
+      // 6. Traducción a comodines fonéticos (evita choques entre reglas)
+      t = t.replace(/ch/g, '§C§')
+           .replace(/ll/g, '§Y§')
+           .replace(/qu([ei])/g, '§K§$1')
+           .replace(/cc/g, '§K§§S§')
+           .replace(/xc([ei])/g, '§K§§S§$1')
+           .replace(/sc([ei])/g, '§S§$1')
+           .replace(/c([ei])/g, '§S§$1')
+           .replace(/c/g, '§K§')
+           .replace(/z/g, '§S§')
+           .replace(/v/g, '§B§')
+           .replace(/gu([ei])/g, '§G§$1')
+           .replace(/g([ei])/g, '§J§$1')
+           .replace(/x/g, '§K§§S§')
+           .replace(/q/g, '§K§')
+           .replace(/w/g, 'u')
+           .replace(/h/g, '')
+           .replace(/\by\b/g, 'i')
+           .replace(/([aeiou])y\b/g, '$1i')
+           .replace(/y([aeiou])/g, '§Y§$1')
+           .replace(/\br([aeiou])/g, 'rr$1')
+           .replace(/([lns])r([aeiou])/g, '$1rr$2');
+
+      // 7. Resolución final de comodines al alfabeto de 21 letras
+      t = t.replace(/§NN§/g, 'nn').replace(/§C§/g, 'c').replace(/§Y§/g, 'y')
+           .replace(/§K§/g, 'k').replace(/§S§/g, 's').replace(/§B§/g, 'b')
+           .replace(/§G§/g, 'g').replace(/§J§/g, 'j');
+
+      // 8. Limpieza estricta de puntuación
+      t = t.replace(/[¿¡"'«»()[\]{}—–-]/g, ' ').replace(/[:;]/g, ',').replace(/[?!]+/g, '.');
+      return t.replace(/\s+,/g, ',').replace(/\s+\./g, '.').replace(/\s+/g, ' ').trim();
+    }
+
+    function dividirOracionLarga(oracion, max = 15) {
+      let pal = oracion.split(/\s+/).filter(Boolean);
+      if (pal.length <= max) return [oracion];
+      const res = [], con = new Set(['i', 'pero', 'porke', 'aunke', 'donde', 'kuando', 'ke', 'ademas', 'entonses', 'sin']);
+      while (pal.length > max) {
+        let corte = -1;
+        for (let i = Math.min(max - 1, pal.length - 1); i >= 5; i--) if (pal[i].endsWith(',')) { corte = i; break; }
+        if (corte === -1) for (let i = Math.min(max - 1, pal.length - 1); i >= 6; i--) if (con.has(pal[i].replace(/,/g, ''))) { corte = i - 1; break; }
+        if (corte === -1) corte = max - 1;
+        res.push(pal.slice(0, corte + 1).join(' ').replace(/,+$/, ''));
+        pal = pal.slice(corte + 1);
+      }
+      if (pal.length > 0) res.push(pal.join(' ').replace(/,+$/, ''));
+      return res;
+    }
+
+    function procesarTextoCompleto(textoOriginal) {
+      paresEspejo = [];
+      if (!textoOriginal.trim()) return '';
+      const parrafos = textoOriginal.split(/\n+/);
+      const bloquesSalida = parrafos.map(p => {
+        const oracionesOrig = p.split(/(?<=[.?!])\s+/).map(o => o.trim()).filter(Boolean);
+        const lineasParrafo = [];
+        oracionesOrig.forEach(orig => {
+          const fonBase = fonetizarOracion(orig).replace(/\.+$/, '');
+          const fragmentos = dividirOracionLarga(fonBase, 15);
+          fragmentos.forEach(frag => {
+            const limpia = frag.trim();
+            if (limpia) {
+              const finalFon = limpia.charAt(0).toUpperCase() + limpia.slice(1) + '.';
+              paresEspejo.push({ fonetico: finalFon, original: orig });
+              lineasParrafo.push(finalFon);
+            }
+          });
+        });
+        return lineasParrafo.join('\n');
+      });
+      return bloquesSalida.join('\n\n');
+    }
+
+    function actualizarConversion() {
+      const val = document.getElementById('entrada').value;
+      const resultado = procesarTextoCompleto(val);
+      const box = document.getElementById('karaokeBox');
+      const aud = document.getElementById('auditoria');
+      if (!resultado) { box.innerHTML = ''; aud.textContent = 'Auditoria lista.'; return; }
+      let idx = 0;
+      box.innerHTML = resultado.split('\n').map(l => {
+        if (!l.trim()) return '<div class="k-break"></div>';
+        const html = `<div class="k-line" id="kline-${idx}">${l}</div>`;
+        idx++;
+        return html;
+      }).join('');
+      const maxP = Math.max(...paresEspejo.map(p => p.fonetico.split(/\s+/).length));
+      aud.textContent = `Auditoria aprobada: ${paresEspejo.length} rrenglones, maksimo ${maxP} palabras por linea, sero tildes.`;
+    }
+
+    document.getElementById('entrada').addEventListener('input', actualizarConversion);
+    document.getElementById('velocidad').addEventListener('input', (e) => {
+      document.getElementById('velVal').textContent = parseFloat(e.target.value).toFixed(1) + 'x';
+    });
+
+    // AUDIO EN ESPEJO (Lee el texto original impecable mientras ilumina el fonetiko)
+    let hablando = false;
+    function alternarKaraoke() {
+      const btn = document.getElementById('btnAudio');
+      if (!paresEspejo.length) return;
+      if (hablando) {
+        window.speechSynthesis.cancel(); hablando = false; btn.textContent = 'Eskucar Audio Espejo';
+        document.querySelectorAll('.k-line').forEach(el => el.classList.remove('active'));
+        return;
+      }
+      let idx = 0; hablando = true; btn.textContent = 'Detener Audio';
+      function leer() {
+        document.querySelectorAll('.k-line').forEach(el => el.classList.remove('active'));
+        if (!hablando || idx >= paresEspejo.length) { hablando = false; btn.textContent = 'Eskucar Audio Espejo'; return; }
+        const elActual = document.getElementById('kline-' + idx);
+        if (elActual) { elActual.classList.add('active'); elActual.scrollIntoView({ block: 'nearest' }); }
+        const u = new SpeechSynthesisUtterance(paresEspejo[idx].original);
+        u.lang = 'es-MX'; u.rate = parseFloat(document.getElementById('velocidad').value);
+        u.onend = () => { idx++; setTimeout(leer, 300); };
+        window.speechSynthesis.speak(u);
+      }
+      leer();
+    }
+
+    let rsvpTimer = null;
+    function alternarRsvp() {
+      const screen = document.getElementById('rsvpScreen'), btn = document.getElementById('btnRsvp');
+      if (rsvpTimer) { clearInterval(rsvpTimer); rsvpTimer = null; screen.style.display = 'none'; btn.textContent = 'Lektura Flash'; return; }
+      if (!paresEspejo.length) return;
+      let i = 0; screen.style.display = 'flex'; btn.textContent = 'Detener Flash';
+      screen.textContent = paresEspejo[0].fonetico;
+      const ms = Math.round(1800 / parseFloat(document.getElementById('velocidad').value));
+      rsvpTimer = setInterval(() => {
+        i++;
+        if (i >= paresEspejo.length) { alternarRsvp(); return; }
+        screen.textContent = paresEspejo[i].fonetico;
+      }, ms);
+    }
+
+    function descargarSrt() {
+      if (!paresEspejo.length) return;
+      const fmt = s => `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')},000`;
+      const srt = paresEspejo.map((p, i) => `${i + 1}\n${fmt(i * 3)} --> ${fmt((i + 1) * 3)}\n${p.fonetico}\n`).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([srt], { type: 'text/plain;charset=utf-8' }));
+      a.download = 'subtitulos_nasion_fonetika.srt'; a.click();
+      mostrarAviso('Arcibo SRT deskargado');
+    }
+
+    function copiarTexto() {
+      if (!paresEspejo.length) return;
+      const txt = document.getElementById('karaokeBox').innerText;
+      navigator.clipboard.writeText(txt).then(() => mostrarAviso('Kopiado al portapapeles'));
+    }
+
+    function limpiar() {
+      window.speechSynthesis.cancel(); hablando = false; document.getElementById('btnAudio').textContent = 'Eskucar Audio Espejo';
+      if (rsvpTimer) alternarRsvp();
+      document.getElementById('entrada').value = ''; actualizarConversion();
+    }
+
+    // MODO ENTRENADOR Y TRADUCTOR INVERSO
+    const retos = ['El niño pequeño bebe agua fresca.', 'Hoy quiero comer queso en México.', 'La psicología estudia la mente humana.', 'El Dr. paga $50 por el wifi.'];
+    let retoActual = '', aciertos = 0;
+    function nuevoReto() {
+      retoActual = retos[Math.floor(Math.random() * retos.length)];
+      document.getElementById('retoOriginal').textContent = retoActual;
+      document.getElementById('juegoInput').value = ''; document.getElementById('alertaTecla').textContent = '';
+    }
+    document.getElementById('juegoInput').addEventListener('input', (e) => {
+      const prohibidas = /[hvqwxzñHVQWXZÑáéíóúüÁÉÍÓÚÜ]/g;
+      if (prohibidas.test(e.target.value)) {
+        e.target.value = e.target.value.replace(prohibidas, '');
+        document.getElementById('alertaTecla').textContent = 'Letra o tilde proibida blokeada.';
+      } else document.getElementById('alertaTecla').textContent = '';
+    });
+    function verificarJuego() {
+      const esp = fonetizarOracion(retoActual).replace(/\./g, '').trim();
+      const usr = document.getElementById('juegoInput').value.replace(/\./g, '').toLowerCase().trim();
+      if (usr === esp) {
+        aciertos++; document.getElementById('puntosJuego').textContent = 'Asiertos: ' + aciertos;
+        document.getElementById('alertaTecla').style.color = 'var(--accent)';
+        document.getElementById('alertaTecla').textContent = 'Ekselente, rrespuesta eksakta.';
+        setTimeout(() => { document.getElementById('alertaTecla').style.color = '#b91c1c'; nuevoReto(); }, 1200);
+      } else document.getElementById('alertaTecla').textContent = 'Esperado: ' + esp;
+    }
+
+    document.getElementById('invEntrada').addEventListener('input', (e) => {
+      let t = e.target.value.toLowerCase()
+        .replace(/nn/g, 'ñ').replace(/c([aeiou])/g, 'ch$1').replace(/k([ei])/g, 'qu$1')
+        .replace(/k([aou])/g, 'c$1').replace(/\bi\b/g, 'y').replace(/sion\b/g, 'ción');
+      document.getElementById('invSalida').value = t.split('\n').map(l => l.trim() ? l.trim().charAt(0).toUpperCase() + l.trim().slice(1) : '').join('\n');
+    });
+    function copiarInverso() {
+      const v = document.getElementById('invSalida').value;
+      if (v) navigator.clipboard.writeText(v).then(() => mostrarAviso('Teksto rrekonstruido kopiado'));
+    }
+
+    // BATERÍA DE PRUEBAS DE ESTRÉS
+    function ejecutarTests() {
+      const casos = [
+        ['El pingüino come queso en México.', 'el pinguino kome keso en mejiko.'],
+
+
+        ['La acción del Dr. costó $100.', 'la aksion del doktor kosto sien pesos.'],
+        ['En Xochimilco hay psicología innata.', 'en socimilko ai sikolojia inata.'],
+        ['Mi papá come papa con el Papa.', 'mi padre kome patata kon el papa.'],
+        ['El xilófono y la guitarra suenan hoy.', 'el silofono i la gitarra suenan oi.']
+      ];
+      document.getElementById('listaTests').innerHTML = casos.map(([orig, esp]) => {
+        const obt = fonetizarOracion(orig);
+        const ok = obt === esp;
+        return `<div class="test-item"><span><strong>Orig:</strong> ${orig}<br><strong>Obt:</strong> ${obt}</span><span class="${ok ? 'test-ok' : 'test-err'}">${ok ? 'OK' : 'FALLO (' + esp + ')'}</span></div>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
