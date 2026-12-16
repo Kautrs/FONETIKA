@@ -1,1 +1,7 @@
-# FONETIKA
+🟩 NASION FONETIKA // ESTÁNDAR ORTOGRÁFICO DE EQUILIBRIO TÉCNICO (INGENIERÍA LINGÜÍSTICA Y LECTURA RÁPIDA)
+PROTOCOLO DE CANON ABIERTO (CC0 — DOMINIO PÚBLICO):
+
+Núcleo normativo fijo de 11 reglas fonéticas, léxicas y sintácticas; libre expansión de diccionarios de extranjerismos, topónimos y glosarios técnicos. Motor de transpilación en JavaScript (arquitectura de comodines temporales), suite interactiva HTML y documentación liberados bajo Dominio Público (CC0 1.0).
+🧭 Propósito Ideológico y Técnico (Soberanía Fonética y Ergonomía Cognitiva)
+«Si la escritura es la interfaz visual del pensamiento, cada letra debe corresponder a un único sonido y cada oración debe diseñarse para la lectura rápida sin fricción.»
+Frente a la inercia etimológica que heredó letras mudas, grafías redundantes y ambigüedades acentuales en el español tradicional, el estándar de Nasion Fonetika implementa un alfabeto depurado de 21 letras inspirado en la racionalidad fonética del hangul coreano. Este repositorio formaliza la normativa de 11 reglas —integrando unicidad léxica sin tildes, sintaxis directa (sujeto-verbo-objeto) y anclaje visual con límite estricto de 15 palabras por línea— junto con Estudio Nasion Fonetika V2: una aplicación web autocontenida que incluye transpilador libre de efecto dominó, síntesis de voz en espejo, lectura rápida RSVP, exportador de subtítulos SRT, entrenador con bloqueo de caracteres prohibidos y batería automatizada de pruebas de estrés.
